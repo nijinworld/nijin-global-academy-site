@@ -62,6 +62,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=global-styles-inline-css */
 </style>
 
+<link rel='stylesheet' id='contact-form-7-css' href='/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.2.6' media='all' />
 <link rel='stylesheet' id='wordpress-popular-posts-css-css' href='/wp-content/plugins/wordpress-popular-posts/assets/css/wpp.css?ver=7.4.5' media='all' />
 <link rel='stylesheet' id='pll-language-switcher-css' href='/wp-content/plugins/polylang/css/build/language-switcher.min.css?ver=3.9.2' media='all' />
 
@@ -518,7 +519,7 @@ html[lang^="en"] .tjr-en{display:inline;}
 <p><label> いちばん知りたいこと(任意) / What interests you most (optional)<br />
 <span class="wpcf7-form-control-wrap" data-name="your-interest"><select class="wpcf7-form-control wpcf7-select" aria-invalid="false" name="your-interest"><option value="">選択してください / Please select</option><option value="学費・費用 / Tuition &amp; fees">学費・費用 / Tuition &amp; fees</option><option value="カリキュラム・学び方 / Curriculum &amp; learning">カリキュラム・学び方 / Curriculum &amp; learning</option><option value="英語力・語学 / English &amp; language">英語力・語学 / English &amp; language</option><option value="入学手続き・時期 / Admissions &amp; timeline">入学手続き・時期 / Admissions &amp; timeline</option><option value="卒業後の進路 / Pathways after graduation">卒業後の進路 / Pathways after graduation</option><option value="採用・NGAで働く / Working at NGA">採用・NGAで働く / Working at NGA</option><option value="その他 / Other">その他 / Other</option></select></span> </label>
 </p>
-<p><button class="wpcf7-form-control wpcf7-submit" type="submit">登録する / Sign up</button>
+<p><input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="登録する / Sign up" /><span class="wpcf7-spinner"></span>
 </p></p><div class="wpcf7-response-output" role="status" aria-live="polite" hidden></div>
 </form>
 </div>
@@ -1477,19 +1478,20 @@ window._googlesitekit.contentEvents = {"postID":10805,"isReadableSinglePost":tru
   var T=en?{need:'Please fill in the required fields.',sending:'Sending…',ok:'Thank you. Your message has been sent.',okUp:'Thank you for signing up. We will email you opening updates.',ng:'Sorry, the message could not be sent. Please try again later.'}
           :{need:'必須の項目を入力してください。',sending:'送信中…',ok:'ありがとうございます。メッセージは送信されました。',okUp:'ご登録ありがとうございます。開校の最新情報をメールでお届けします。',ng:'メッセージの送信に失敗しました。後でまたお試しください。'};
   [].forEach.call(document.querySelectorAll('form[data-nga-form]'),function(form){
-    var out=form.querySelector('.wpcf7-response-output'), btn=form.querySelector('button[type=submit]'), label=btn.textContent, kind=form.getAttribute('data-nga-form');
-    function say(text, ok){ out.hidden=false; out.textContent=text; out.style.cssText='margin-top:16px;padding:12px;border:2px solid '+(ok?'#1a7f37':'#c62828')+';border-radius:8px;'; }
+    var out=form.querySelector('.wpcf7-response-output'), btn=form.querySelector('[type=submit]'), label=btn.value, kind=form.getAttribute('data-nga-form');
+    // CF7 の CSS は form.init のあいだ結果の欄を隠すので、結果を出すときは init を外す
+    function say(text, ok){ form.classList.remove('init','submitting'); out.hidden=false; out.textContent=text; out.style.cssText='display:block;margin-top:16px;padding:12px;border:2px solid '+(ok?'#1a7f37':'#c62828')+';border-radius:8px;'; }
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(!form.checkValidity()){ form.reportValidity(); say(T.need, false); return; }
       var d=new FormData(form), body={};
       new Set([].map.call(form.elements,function(el){return el.name;})).forEach(function(k){ if(k) body[k]=d.getAll(k).map(String).join('、'); });
-      btn.disabled=true; btn.textContent=T.sending;
+      btn.disabled=true; btn.value=T.sending; form.classList.add('submitting');
       fetch(form.action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
         .then(function(x){ if(x.ok){ say(kind==='nga-updates'?T.okUp:T.ok, true); form.reset(); if(window.gtag){ gtag('event','generate_lead',{form:kind}); } } else { say((!en&&x.j&&x.j.message)||T.ng, false); } })
         .catch(function(){ say(T.ng, false); })
-        .then(function(){ btn.disabled=false; btn.textContent=label; });
+        .then(function(){ btn.disabled=false; btn.value=label; form.classList.remove('submitting'); });
     });
   });
 })();

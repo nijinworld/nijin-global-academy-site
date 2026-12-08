@@ -25,19 +25,20 @@ const FORM_SCRIPT = `<script id="nga-form-js">
   var T=en?{need:'Please fill in the required fields.',sending:'Sending…',ok:'Thank you. Your message has been sent.',okUp:'Thank you for signing up. We will email you opening updates.',ng:'Sorry, the message could not be sent. Please try again later.'}
           :{need:'必須の項目を入力してください。',sending:'送信中…',ok:'ありがとうございます。メッセージは送信されました。',okUp:'ご登録ありがとうございます。開校の最新情報をメールでお届けします。',ng:'メッセージの送信に失敗しました。後でまたお試しください。'};
   [].forEach.call(document.querySelectorAll('form[data-nga-form]'),function(form){
-    var out=form.querySelector('.wpcf7-response-output'), btn=form.querySelector('button[type=submit]'), label=btn.textContent, kind=form.getAttribute('data-nga-form');
-    function say(text, ok){ out.hidden=false; out.textContent=text; out.style.cssText='margin-top:16px;padding:12px;border:2px solid '+(ok?'#1a7f37':'#c62828')+';border-radius:8px;'; }
+    var out=form.querySelector('.wpcf7-response-output'), btn=form.querySelector('[type=submit]'), label=btn.value, kind=form.getAttribute('data-nga-form');
+    // CF7 の CSS は form.init のあいだ結果の欄を隠すので、結果を出すときは init を外す
+    function say(text, ok){ form.classList.remove('init','submitting'); out.hidden=false; out.textContent=text; out.style.cssText='display:block;margin-top:16px;padding:12px;border:2px solid '+(ok?'#1a7f37':'#c62828')+';border-radius:8px;'; }
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(!form.checkValidity()){ form.reportValidity(); say(T.need, false); return; }
       var d=new FormData(form), body={};
       new Set([].map.call(form.elements,function(el){return el.name;})).forEach(function(k){ if(k) body[k]=d.getAll(k).map(String).join('、'); });
-      btn.disabled=true; btn.textContent=T.sending;
+      btn.disabled=true; btn.value=T.sending; form.classList.add('submitting');
       fetch(form.action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
         .then(function(x){ if(x.ok){ say(kind==='nga-updates'?T.okUp:T.ok, true); form.reset(); if(window.gtag){ gtag('event','generate_lead',{form:kind}); } } else { say((!en&&x.j&&x.j.message)||T.ng, false); } })
         .catch(function(){ say(T.ng, false); })
-        .then(function(){ btn.disabled=false; btn.textContent=label; });
+        .then(function(){ btn.disabled=false; btn.value=label; form.classList.remove('submitting'); });
     });
   });
 })();
@@ -58,7 +59,8 @@ function replaceForms(h) {
     // Akismet の隠し項目（WordPress の迷惑メール判定）は使わない
     form = form.replace(/<p style="display: none !important;" class="akismet-fields-container"[\s\S]*?<\/script>\s*<\/p>/, '</p>');
     form = form.replace(/aria-required="true"/g, 'aria-required="true" required');
-    form = form.replace(/<input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="([^"]*)" \/>/, '<button class="wpcf7-form-control wpcf7-submit" type="submit">$1</button>');
+    // ボタンは元の CF7 の input のまま（見た目をそろえる）。spinner が無ければ足す
+    if (!/wpcf7-spinner/.test(form)) form = form.replace(/(<input class="wpcf7-form-control wpcf7-submit[^>]*\/>)/, '$1<span class="wpcf7-spinner"></span>');
     form = form.replace(/<div class="wpcf7-response-output" aria-hidden="true"><\/div>/, '<div class="wpcf7-response-output" role="status" aria-live="polite" hidden></div>');
     return form;
   });
@@ -73,7 +75,6 @@ function transform(h) {
   h = reRep(h, /<link rel=["']alternate["'][^>]*type=["'](application\/(json|rss\+xml|json\+oembed)|text\/xml\+oembed)["'][^>]*>\s*/g, '', 'rm-alt-feed');
   h = reRep(h, /<link rel=["'](EditURI|shortlink|pingback|wlwmanifest)["'][^>]*>\s*/g, '', 'rm-wp-link');
   h = reRep(h, /<meta name=["']generator["'][^>]*>\s*/g, '', 'rm-generator');
-  h = reRep(h, /<link[^>]+id=['"]contact-form-7-css['"][^>]*>\s*/g, '', 'rm-cf7-css');
   h = reRep(h, /<script[^>]+id=['"](contact-form-7|swv)[^'"]*['"][^>]*>[\s\S]*?<\/script>\s*/g, '', 'rm-cf7-js');
   h = reRep(h, /<script[^>]+id=['"]wp-emoji-settings['"][^>]*>[\s\S]*?<\/script>\s*/g, '', 'rm-emoji');
   // 人気記事（WordPress Popular Posts）の「見た数を数える」だけの JS（WordPress の API に送る）を外す。一覧は HTML に入っているので見た目は同じ
