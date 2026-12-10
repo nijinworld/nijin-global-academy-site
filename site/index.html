@@ -961,33 +961,41 @@ h2.cl-hajime{font-size:5.2vw;}
 <div class="ngx-wrap">
 <style>
 .pw-wrap{max-width:860px;margin:34px auto 0;}
-.pw-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;}
+.pw-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;}
 .pw-d{background:#fff;border:2px solid #dde7e1;border-radius:20px;text-align:left;}
-.pw-d summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:20px 22px;}
-.pw-d summary::-webkit-details-marker{display:none;}
+.pw-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:20px 22px 12px;}
 .pw-n{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;}
 .pw-d h3{flex:1;margin:0!important;font-size:19px!important;border:0!important;padding:0!important;}
-.pw-plus{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--primary);position:relative;}
+.pw-plus{display:none;flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--primary);position:relative;}
 .pw-plus::before,.pw-plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;background:var(--primary);border-radius:2px;transform:translate(-50%,-50%);transition:transform .2s;}
 .pw-plus::after{transform:translate(-50%,-50%) rotate(90deg);}
-.pw-d[open] .pw-plus::after{transform:translate(-50%,-50%) rotate(0deg);}
+.pw-d.open .pw-plus::after{transform:translate(-50%,-50%) rotate(0deg);}
 .pw-d p{margin:0;padding:0 22px 20px 82px;color:var(--muted);font-size:15px;line-height:1.9;}
 .pw-arrow{display:flex;justify-content:center;margin:14px 0;}
-.pw-goal{background:var(--soft);border:2px solid #F0E3C0;border-radius:20px;padding:22px 26px;text-align:center;}
-.pw-goal h3{margin:0 0 6px!important;font-size:21px!important;border:0!important;padding:0!important;}
-.pw-goal p{margin:0;color:var(--muted);font-size:15px;line-height:1.9;}
-@media (max-width:720px){.pw-two{grid-template-columns:1fr;gap:12px;}.pw-d p{padding:0 20px 18px 20px;}}
+.pw-goal{position:relative;overflow:hidden;background:var(--primary);border-radius:22px;padding:26px 28px;text-align:center;box-shadow:0 6px 0 #22593F;}
+.pw-goal::before,.pw-goal::after{content:"";position:absolute;border-radius:50%;opacity:.9;}
+.pw-goal::before{width:90px;height:90px;background:var(--sun);left:-28px;top:-30px;}
+.pw-goal::after{width:70px;height:70px;background:var(--coral);right:-20px;bottom:-26px;}
+.pw-goal h3{position:relative;margin:0 0 6px!important;font-size:22px!important;border:0!important;padding:0!important;color:#fff!important;}
+.pw-goal p{position:relative;margin:0;color:#fff;opacity:.95;font-size:15px;line-height:1.9;}
+@media (max-width:720px){
+.pw-two{grid-template-columns:1fr;gap:12px;}
+.pw-h{cursor:pointer;padding:20px 20px;}
+.pw-plus{display:block;}
+.pw-d p{display:none;padding:0 20px 18px 20px;}
+.pw-d.open p{display:block;}
+}
 </style>
 <div class="pw-wrap ngx-rv">
 <div class="pw-two">
-<details class="pw-d">
-<summary><span class="pw-n" style="background:var(--primary);">01</span><h3>学力の証明</h3><span class="pw-plus" aria-hidden="true"></span></summary>
+<div class="pw-d">
+<button type="button" class="pw-h" aria-expanded="false" onclick="var d=this.parentNode;d.classList.toggle('open');this.setAttribute('aria-expanded',d.classList.contains('open'));"><span class="pw-n" style="background:var(--primary);">01</span><h3>学力の証明</h3><span class="pw-plus" aria-hidden="true"></span></button>
 <p>英国認定パートナー校による任意のCambridge IGCSE／A-Level・CEFR。世界の大学が読める「共通言語」。</p>
-</details>
-<details class="pw-d">
-<summary><span class="pw-n" style="background:var(--coral);">02</span><h3>人となりの証明</h3><span class="pw-plus" aria-hidden="true"></span></summary>
+</div>
+<div class="pw-d">
+<button type="button" class="pw-h" aria-expanded="false" onclick="var d=this.parentNode;d.classList.toggle('open');this.setAttribute('aria-expanded',d.classList.contains('open'));"><span class="pw-n" style="background:var(--coral);">02</span><h3>人となりの証明</h3><span class="pw-plus" aria-hidden="true"></span></button>
 <p>米国の400超の先進校やStanford・MIT等が読むコンピテンシー評価。テストで測れない力を記録。</p>
-</details>
+</div>
 </div>
 <div class="pw-arrow" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#fff" stroke="#dde7e1" stroke-width="2"/><path d="M22 12v18M14 23l8 8 8-8" fill="none" stroke="#2F7D5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="pw-goal">
