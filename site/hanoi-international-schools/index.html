@@ -1404,4 +1404,16 @@ window._googlesitekit.contentEvents = {"postID":11402,"isReadableSinglePost":tru
   });
 })();
 </script>
+<!-- nga-spbar: スマホの画面下に固定する「開校のお知らせ」ボタン -->
+<style id="nga-spbar-css">
+#nga-spbar{display:none;}
+@media (max-width:720px){
+#nga-spbar{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:99;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -4px 16px rgba(0,0,0,.08);}
+#nga-spbar a{flex:1;display:flex;align-items:center;justify-content:center;height:46px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;line-height:1.2;text-align:center;}
+#nga-spbar .u{flex:0 1 320px;background:#FFC53D;color:#2F5A45;box-shadow:0 4px 0 #E0A21F;}
+body{padding-bottom:70px;}
+.p-fixBtnWrap{bottom:84px!important;}
+}
+</style>
+<nav id="nga-spbar" aria-label="開校のお知らせの登録"><a class="u" href="/updates/">開校のお知らせ</a></nav>
 </body></html>
