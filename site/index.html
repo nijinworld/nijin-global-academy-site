@@ -972,12 +972,13 @@ h2.cl-hajime{font-size:5.2vw;}
 .pw-d.open .pw-plus::after{transform:translate(-50%,-50%) rotate(0deg);}
 .pw-d p{margin:0;padding:0 22px 20px 82px;color:var(--muted);font-size:15px;line-height:1.9;}
 .pw-arrow{display:flex;justify-content:center;margin:14px 0;}
-.pw-goal{position:relative;overflow:hidden;background:var(--primary);border-radius:22px;padding:26px 28px;text-align:center;box-shadow:0 6px 0 #22593F;}
+.pw-goal{position:relative;overflow:hidden;background:var(--primary);border-radius:22px;padding:16px;text-align:center;box-shadow:0 6px 0 #22593F;}
+.pw-goal-in{position:relative;z-index:1;background:rgba(255,255,255,.88);border-radius:16px;padding:18px 22px;}
 .pw-goal::before,.pw-goal::after{content:"";position:absolute;border-radius:50%;opacity:.9;}
 .pw-goal::before{width:90px;height:90px;background:var(--sun);left:-28px;top:-30px;}
 .pw-goal::after{width:70px;height:70px;background:var(--coral);right:-20px;bottom:-26px;}
-.pw-goal h3{position:relative;margin:0 0 6px!important;font-size:22px!important;border:0!important;padding:0!important;color:#fff!important;}
-.pw-goal p{position:relative;margin:0;color:#fff;opacity:.95;font-size:15px;line-height:1.9;}
+.pw-goal h3{margin:0 0 6px!important;font-size:22px!important;border:0!important;padding:0!important;color:var(--primary)!important;}
+.pw-goal p{margin:0;color:#333;font-weight:700;font-size:15px;line-height:1.9;}
 @media (max-width:720px){
 .pw-two{grid-template-columns:1fr;gap:12px;}
 .pw-h{cursor:pointer;padding:20px 20px;}
@@ -998,10 +999,10 @@ h2.cl-hajime{font-size:5.2vw;}
 </div>
 </div>
 <div class="pw-arrow" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#fff" stroke="#dde7e1" stroke-width="2"/><path d="M22 12v18M14 23l8 8 8-8" fill="none" stroke="#2F7D5B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="pw-goal">
+<div class="pw-goal"><div class="pw-goal-in">
 <h3>多様な進路へ</h3>
 <p>海外大学・国内大学・専門の道・起業・表現者。学力と人となり、両方の証明を持って巣立ちます。</p>
-</div>
+</div></div>
 </div>
 <div class="ngx-center ngx-rv" style="margin-top:34px;"><a href="/partners/" style="display:inline-block;padding:13px 40px;border-radius:999px;background:var(--primary);color:#fff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 5px 0 #22593F,0 10px 18px rgba(0,0,0,.10);">パートナー校の一覧を見る</a></div>
 </p></div>
