@@ -144,7 +144,7 @@ html[lang^="en"] .tjr-en .tj-pan-y{display:block;}</style><script>document.addEv
 <link rel="apple-touch-icon" href="/wp-content/uploads/2026/06/08_appicon_512-300x300.png" />
 <meta name="msapplication-TileImage" content="https://nijinglobal.academy/wp-content/uploads/2026/06/08_appicon_512-300x300.png" />
 <style id="wp-custom-css">
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=M+PLUS+Rounded+1c:wght@800&family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap');
 /* NIJIN GLOBAL ACADEMY — 追加CSS（最終版・これ1つだけ） */
 
 /* 1) SWELLのヘッダー/フッターを隠す */
@@ -351,6 +351,7 @@ html[lang^="en"] .tjr-en{display:inline;}
 </style>
 
 <link rel="stylesheet" href="/wp-content/themes/swell/build/css/print.css" media="print" >
+<style id="nga-menu-scroll">@media(max-width:900px){.nhdr-tog:checked ~ .nhdr-menu{max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow-y:auto!important;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}.nhdr-tog:checked ~ .nhdr-menu>*{flex-shrink:0;}}</style>
 </head>
 <body>
 <div id="body_wrap" class="wp-singular page-template-default page page-id-38 wp-theme-swell -body-solid -index-off -sidebar-off -frame-off id_38" >
@@ -453,11 +454,11 @@ html[lang^="en"] .tjr-en{display:inline;}
 				<p class="c-pageTitle" data-style="b_bottom"><span class="c-pageTitle__inner">How We Learn</span></p>								<div class="post_content">
 					<p><!-- NIJIN GLOBAL ACADEMY — HOW WE LEARN v2 vivid. Paste whole block into a WordPress Custom HTML block. Self-contained (.ngx- CSS + JA/EN toggle + reveal + JSON-LD). Photos: free Unsplash — swap src for your own NIJIN photos, keep alt. --></p>
 <div class="ngx-page lang-ja" id="ngx-howwelearn">
-<style>@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=M+PLUS+Rounded+1c:wght@800&family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+<style>@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap');
 .ngx-page{--color-primary:#2F7D5B;--color-sun:#FFC53D;--color-coral:#FF8A5C;--color-bg-green:#EAF4EF;--color-bg-yellow:#FFF7E3;--ink:#333333;--primary:var(--color-primary);--coral:var(--color-coral);--coral-d:#FF7A45;--pink:var(--color-coral);--sun:var(--color-sun);--teal:var(--color-primary);--sky:var(--color-sun);--violet:var(--color-coral);--cream:var(--color-bg-green);--soft:var(--color-bg-yellow);--line:#D8E8E0;--muted:#5F6F66;
   font-family:'Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);line-height:1.8;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip;}
 .ngx-page *{box-sizing:border-box;}
-.ngx-page h1,.ngx-page h2,.ngx-page h3{font-family:'M PLUS Rounded 1c','Zen Maru Gothic','Noto Sans JP',sans-serif;font-weight:800;line-height:1.25;color:var(--primary);letter-spacing:.02em;}
+.ngx-page h1,.ngx-page h2,.ngx-page h3{font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-weight:900;line-height:1.25;color:var(--primary);letter-spacing:.02em;}
 .ngx-page p{margin:0 0 1.1em;}
 .ngx-page a{color:var(--primary);text-decoration:underline;}
 .ngx-page .ngx-btn,.ngx-page .nhdr-trial,.ngx-page .nhdr-menu a,.ngx-page .nhdr-logo,.ngx-page .nftr a,.ngx-page .nftr-col a{text-decoration:none;}
@@ -923,8 +924,9 @@ window._googlesitekit.contentEvents = {"postID":38,"isReadableSinglePost":false,
 @media (max-width:720px){
 #nga-spbar{display:flex;justify-content:center;position:fixed;left:0;right:0;bottom:0;z-index:99;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -4px 16px rgba(0,0,0,.08);}
 #nga-spbar a{flex:1;display:flex;align-items:center;justify-content:center;height:46px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;line-height:1.2;text-align:center;}
-#nga-spbar .u{flex:0 1 320px;background:#FFC53D;color:#2F5A45;box-shadow:0 4px 0 #E0A21F;}
+#nga-spbar .u{flex:0 1 320px;background:#FF8A5C;color:#fff;box-shadow:0 4px 0 #D9653A;}
 body{padding-bottom:70px;}
+html[data-spmenu="opened"] #nga-spbar,body:has(#nhdr-tog:checked) #nga-spbar{display:none!important;}
 .p-fixBtnWrap{bottom:84px!important;}
 }
 </style>
