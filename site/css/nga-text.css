@@ -1,0 +1,8 @@
+/* スマホで「1文字だけ次の行」になるのを防ぐ（2026-12-12） */
+/* 見出しは行の長さをそろえる */
+h1,h2,h3,h4,h5,.c-postTitle__ttl,.p-postList__title,.c-pageTitle__inner,summary,th,.tt{text-wrap:balance;}
+/* 文章は最後の行が短くなりすぎないように */
+p,li,dd,blockquote,.ngx-lead,figcaption{text-wrap:pretty;}
+td{text-wrap:balance;}
+/* 日本語は文節で折り返す（対応しているブラウザ） */
+html[lang^="ja"] h1,html[lang^="ja"] h2,html[lang^="ja"] h3,html[lang^="ja"] h4,html[lang^="ja"] .c-postTitle__ttl,html[lang^="ja"] .p-postList__title,html[lang^="ja"] summary,html[lang^="ja"] th,html[lang^="ja"] td,html[lang^="ja"] .tt,html[lang^="ja"] b,html[lang^="ja"] strong{word-break:auto-phrase;}
