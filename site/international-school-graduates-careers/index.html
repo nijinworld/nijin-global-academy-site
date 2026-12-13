@@ -1320,5 +1320,5 @@ html[data-spmenu="opened"] #nga-spbar,body:has(#nhdr-tog:checked) #nga-spbar{dis
 .p-fixBtnWrap{bottom:84px!important;}
 }
 </style>
-<nav id="nga-spbar" aria-label="開校のお知らせの登録"><a class="u" href="#nga-signup">開校のお知らせ</a></nav>
+<nav id="nga-spbar" aria-label="開校のお知らせの登録"><a class="u" href="#nga-signup">開校のお知らせ</a></nav><style id="nga-spbar-hide-css">#nga-spbar{transition:transform .25s ease,opacity .25s ease;}#nga-spbar.is-hidden{transform:translateY(110%);opacity:0;pointer-events:none;}</style><script id="nga-spbar-hide">(function(){var bar=document.getElementById("nga-spbar");if(!bar||!("IntersectionObserver" in window))return;var t=[].slice.call(document.querySelectorAll("#nga-signup,.w-cta .nga-cta"));if(!t.length)return;var vis=[];var io=new IntersectionObserver(function(es){es.forEach(function(e){var k=vis.indexOf(e.target);if(e.isIntersecting){if(k<0)vis.push(e.target);}else if(k>=0){vis.splice(k,1);}});bar.classList.toggle("is-hidden",vis.length>0);},{threshold:0.15});t.forEach(function(x){io.observe(x);});})();</script>
 </body></html>
