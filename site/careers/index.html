@@ -631,7 +631,7 @@ html[lang^="en"] .tjr-en{display:inline;}
 .rc-bar{display:grid;grid-template-columns:170px 1fr 110px;align-items:center;gap:12px;}
 .rc-bar .lb{font-size:13.5px;font-weight:700;color:#444;}
 .rc-bar .tr{background:#EFF5F1;border-radius:999px;height:26px;overflow:hidden;}
-.rc-bar .fl{height:100%;border-radius:999px;background:var(--primary);}
+.rc-bar .fl{display:block;height:100%;border-radius:999px;background:var(--primary);}
 .rc-bar.b2 .fl{background:#3D9A70;}
 .rc-bar.b3 .fl{background:var(--color-coral);}
 .rc-bar .amt{font-family:'Baloo 2','Zen Maru Gothic',sans-serif;font-weight:800;color:#2F7D5B;font-size:17px;text-align:right;white-space:nowrap;}
@@ -645,7 +645,7 @@ html[lang^="en"] .tjr-en{display:inline;}
 .rc-md .pay{display:block;font-family:'Baloo 2','Zen Maru Gothic',sans-serif;font-weight:800;color:#C85A2E;font-size:15.5px;margin-bottom:8px;}
 .rc-md p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.95;}
 .rc-road{background:var(--primary);border-radius:20px;padding:28px 26px;margin-top:20px;color:#fff;}
-.rc-road h3{margin:0 0 4px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:18px;color:#fff;}
+.rc-road h3,.post_content .rc-road h3{margin:0 0 4px;font-family:'Zen Maru Gothic','Noto Sans JP',sans-serif;font-size:18px;color:#fff!important;border-bottom:0!important;padding:0!important;}
 .rc-road .sub{font-size:12.5px;opacity:.9;margin:0 0 18px;line-height:1.8;}
 .rc-road .rc-bar .lb{color:#fff;}
 .rc-road .rc-bar .tr{background:rgba(255,255,255,.18);}
@@ -751,6 +751,7 @@ html[lang^="en"] .tjr-en{display:inline;}
 <h1>世界中を旅しながら<br />働く、インターナショナル<br />スクールの採用。</h1>
 <p class="sub">NGAはアジア・オセアニアの子どもたちのための、脱偏差値のオンラインインターナショナルスクール。この採用ページでは、インターナショナルスクールの求人・採用情報として、2027年9月の開校をまだ何もない場所からいっしょに「はじめる」創業メンバー（教師・メンター）を募集します。</p>
 <div class="rc-chips"><span class="rc-chip">🌏 フルリモート — 旅しながら働ける</span><span class="rc-chip">⚔️ 先生×ビジネスの二刀流</span><span class="rc-chip">🛡 キャリア安全性を保障</span></div>
+<div style="margin-top:26px;"><a class="ngx-btn ngx-btn-primary" href="https://studio.nijin.app/recruit/apply?utm_source=nijin.co.jp&#038;utm_medium=recruit_page&#038;utm_campaign=recruit-home" target="_blank" rel="noopener">創業メンバーに応募する</a></div>
 </p></div>
 </p></div>
 </section>
@@ -839,6 +840,7 @@ html[lang^="en"] .tjr-en{display:inline;}
 </div>
 </div>
 <p class="rc-note ngx-rv" style="margin-top:18px;">※例：教育特化の担任＋WEB／CS／企業連携などのマネージャー職。本ページの報酬モデルは事業計画に基づく試算であり、確定額や個別の契約条件を保証するものではありません。実際の条件は選考・面談時に提示し、報酬テーブルは面談時に全公開します。<br />※ニジアカ（NIJINアカデミー）やその他NIJINグループの事業と兼務して働くこともできます → <a href="https://academy.nijin.co.jp/" target="_blank" rel="noopener" style="color:#2F7D5B;">NIJINアカデミー</a>・<a href="https://nijin.co.jp/" target="_blank" rel="noopener" style="color:#2F7D5B;">株式会社NIJIN（グループ事業一覧）</a></p>
+<div class="ngx-center ngx-rv" style="margin-top:30px;"><a class="ngx-btn ngx-btn-primary" href="https://studio.nijin.app/recruit/apply?utm_source=nijin.co.jp&#038;utm_medium=recruit_page&#038;utm_campaign=recruit-home" target="_blank" rel="noopener">創業メンバーに応募する</a></div>
 </p></div>
 </section>
 <section class="ngx-sec">
@@ -1033,7 +1035,7 @@ html[lang^="en"] .tjr-en{display:inline;}
       else if(window.dataLayer){window.dataLayer.push(Object.assign({event:'recruit_apply_click'},p));}
     }catch(e){}
   }
-  function isApply(a){return a&&a.href&&(a.href.indexOf('1FAIpQLSdjnGqCh4U73mV')>-1||a.href.indexOf('docs.google.com/forms')>-1||a.href.indexOf('forms.gle')>-1);}
+  function isApply(a){return a&&a.href&&(a.href.indexOf('1FAIpQLSdjnGqCh4U73mV')>-1||a.href.indexOf('docs.google.com/forms')>-1||a.href.indexOf('forms.gle')>-1||a.href.indexOf('/recruit/apply')>-1);}
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('a'):null;
     if(isApply(a))send(a);
@@ -1176,5 +1178,5 @@ html[data-spmenu="opened"] #nga-spbar,body:has(#nhdr-tog:checked) #nga-spbar{dis
 .p-fixBtnWrap{bottom:84px!important;}
 }
 </style>
-<nav id="nga-spbar" aria-label="開校のお知らせの登録"><a class="u" href="/updates/">開校のお知らせ</a></nav><style id="nga-spbar-hide-css">#nga-spbar{transition:transform .25s ease,opacity .25s ease;}#nga-spbar.is-hidden{transform:translateY(110%);opacity:0;pointer-events:none;}</style><script id="nga-spbar-hide">(function(){var bar=document.getElementById("nga-spbar");if(!bar||!("IntersectionObserver" in window))return;var t=[].slice.call(document.querySelectorAll("#nga-signup,.w-cta .nga-cta"));if(!t.length)return;var vis=[];var io=new IntersectionObserver(function(es){es.forEach(function(e){var k=vis.indexOf(e.target);if(e.isIntersecting){if(k<0)vis.push(e.target);}else if(k>=0){vis.splice(k,1);}});bar.classList.toggle("is-hidden",vis.length>0);},{threshold:0.15});t.forEach(function(x){io.observe(x);});})();</script>
+<nav id="nga-spbar" aria-label="創業メンバーへの応募"><a class="u" href="https://studio.nijin.app/recruit/apply?utm_source=nijin.co.jp&#038;utm_medium=recruit_page&#038;utm_campaign=recruit-home" target="_blank" rel="noopener">創業メンバーに応募する</a></nav><style id="nga-spbar-hide-css">#nga-spbar{transition:transform .25s ease,opacity .25s ease;}#nga-spbar.is-hidden{transform:translateY(110%);opacity:0;pointer-events:none;}</style><script id="nga-spbar-hide">(function(){var bar=document.getElementById("nga-spbar");if(!bar||!("IntersectionObserver" in window))return;var t=[].slice.call(document.querySelectorAll("#nga-signup,.w-cta .nga-cta"));if(!t.length)return;var vis=[];var io=new IntersectionObserver(function(es){es.forEach(function(e){var k=vis.indexOf(e.target);if(e.isIntersecting){if(k<0)vis.push(e.target);}else if(k>=0){vis.splice(k,1);}});bar.classList.toggle("is-hidden",vis.length>0);},{threshold:0.15});t.forEach(function(x){io.observe(x);});})();</script>
 </body></html>
