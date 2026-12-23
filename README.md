@@ -10,7 +10,7 @@ NIJIN GLOBAL ACADEMY（NGA）のサイトです。2026年12月に WordPress（Xs
 1. Claude（デスクトップアプリ）で、このリポジトリを開く
 2. 直したいことを、ふだんの言葉で頼む
 3. AI が出した「確認用のページ」を見る
-4. よければ PR を承認する → 本番（nijinglobal.academy）に出ます
+4. よければ PR をマージする → 自動で本番（nijinglobal.academy）に出ます（5〜10分）
 
 決まりは [CLAUDE.md](CLAUDE.md) にあります（AI はこれを読んでから直します）。
 
