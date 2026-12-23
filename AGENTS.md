@@ -29,8 +29,9 @@
 10. サイト内検索は Google のサイト内検索（`as_sitesearch=nijinglobal.academy`）です。コメント欄はありません。
 
 ## 公開の流れ
-1. AI がブランチを作って直し、PR を出す
-2. 確認用のページ（Cloud Run のタグ付きの住所）を作る：`gcloud builds submit --region=global --config=cloudbuild.yaml --substitutions=_TAG=<commitの先頭8文字>,_TRAFFIC=none,_PREVIEW=pr-<番号> .`
-3. 担当が確認用のページを見て、PR を承認してマージ
-4. main に入ったら `gcloud builds submit --region=global --config=cloudbuild.yaml --substitutions=_TAG=<commitの先頭8文字> .` で nijinglobal.academy に出る（Cloud Run：nijin-global-academy-site・プロジェクト nijin-ai-teacher-training・asia-northeast1）
-5. ビルドの機械は E2_HIGHCPU_16 以下。同じ commit を2回ビルドしない（出す前に `gcloud artifacts docker images describe asia-northeast1-docker.pkg.dev/nijin-ai-teacher-training/nijin/global-academy-site:<タグ>` で画像があるか見る）。
+1. AI がブランチを作って直し、`node tools/check-site.cjs` が「だめ 0件」になったら PR を出す
+2. 確認用のページ：自分のパソコンで `node tools/preview-server.cjs` を動かし、http://localhost:8790/ を担当に見てもらう
+3. 担当が見て「よい」と言ったら、PR をマージする（担当が自分でマージしてよい。校長の承認は待たなくてよい）
+4. main に入ると、GitHub の自動処理（Actions の release）がチェックして、nijinglobal.academy に出す。**手で `gcloud builds submit` はしない**（二重になる。Google Cloud の権限も要らない）
+5. GitHub の「Actions」で緑の印なら公開ずみ。赤い印なら、その変更はまだ出ていないので、AI に「Actions の release が赤です。原因を調べて直して」と頼む
+6. 元に戻したいときは、AI に「さっきの PR を元に戻す PR を作って」と頼み、それをマージする
