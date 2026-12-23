@@ -14,6 +14,13 @@ NIJIN GLOBAL ACADEMY（NGA）のサイトです。2026年12月に WordPress（Xs
 
 決まりは [CLAUDE.md](CLAUDE.md) にあります（AI はこれを読んでから直します）。
 
+## マージと公開のしかた
+1. PR のページをひらき、内容と確認用のページを見る
+2. 緑の「Merge pull request」→「Confirm merge」の順におす
+3. 5〜10分で、自動で nijinglobal.academy に出る
+4. 上の「Actions」で緑のチェックが付いていれば、公開ずみ。赤い印なら AI に「Actions が赤です。直して」と頼む
+5. 元に戻したいときは、AI に「さっきの PR を元に戻して」と頼む
+
 ## 中身
 | 場所 | 中身 |
 |---|---|
